@@ -1,5 +1,5 @@
 // Keeps the app shell available offline. Data always comes from the network.
-const C = 'sleeved-v14';
+const C = 'sleeved-v15';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(['./', 'manifest.webmanifest', 'icon.svg'])).then(() => self.skipWaiting()));
 });
@@ -11,8 +11,10 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }).then((r) => {
-      const copy = r.clone();
-      caches.open(C).then((c) => c.put(e.request, copy));
+      if (!u.searchParams.has('join')) {
+        const copy = r.clone();
+        caches.open(C).then((c) => c.put(e.request, copy));
+      }
       return r;
     }).catch(() => caches.match(e.request).then((r) => r || caches.match('./')))
   );

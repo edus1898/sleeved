@@ -2,7 +2,6 @@
   "name": "Sleeved",
   "short_name": "Sleeved",
   "description": "Shared tracker for a group's trading card collection.",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#131a33",
