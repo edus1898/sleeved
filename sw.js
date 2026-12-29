@@ -1,5 +1,5 @@
 // Keeps the app shell available offline. Data always comes from the network.
-const C = 'sleeved-v56';
+const C = 'sleeved-v57';
 const PICS = 'sleeved-pics'; // the pictures of your own cards, filled by the app (src/ui/offline.js)
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(['./', 'manifest.webmanifest', 'icon.svg'].map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data.json(); } catch { /* shown without a text */ }
-  e.waitUntil(self.registration.showNotification(d.title || 'Sleeved', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'sleeved', silent: true, data: { go: String(d.go || '') } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Bindered', { body: d.body || '', icon: 'cards-192.png', badge: 'cards-192.png', tag: 'sleeved', silent: true, data: { go: String(d.go || '') } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
