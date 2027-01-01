@@ -1,5 +1,5 @@
 // Keeps the app shell available offline. Data always comes from the network.
-const C = 'sleeved-v68';
+const C = 'sleeved-v69';
 const PICS = 'sleeved-pics'; // the pictures of your own cards, filled by the app (src/ui/offline.js)
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(['./', 'manifest.webmanifest', 'icon.svg'].map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -26,7 +26,9 @@ self.addEventListener('fetch', (e) => {
   // The newest one, unless it does not come, is an error page (while the app is being published) or takes
   // longer than anybody wants to look at an empty screen. Then the one on the phone; the new one is there next time.
   e.respondWith((async () => {
-    const first = await Promise.race([net.catch(() => null), new Promise((r) => setTimeout(r, 4000, null))]);
+    let bell;
+    const first = await Promise.race([net.catch(() => null), new Promise((r) => { bell = setTimeout(r, 4000, null); })]);
+    clearTimeout(bell);
     if (first && (first.ok || first.type === 'opaqueredirect')) return first;
     return (await caches.match(e.request)) || (e.request.mode === 'navigate' && (await caches.match('./'))) || net;
   })());
