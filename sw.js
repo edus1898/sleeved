@@ -1,5 +1,5 @@
 // Keeps the app shell available offline. Data always comes from the network.
-const C = 'sleeved-v72';
+const C = 'sleeved-v73';
 const PICS = 'sleeved-pics'; // the pictures of your own cards, filled by the app (src/ui/offline.js)
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(['./', 'manifest.webmanifest', 'icon.svg'].map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
